@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دعوة تخرّج | المهندس مصطفى</title>
+  <meta name="description" content="دعوة حفل تخرّج المهندس مصطفى — حفلة السكراب — السبت 2 كانون الثاني 2027 — مجمع نخيل بغداد" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory-bg: #EDE7DD;
+      --paper-white: #FDFCFA;
+      --pure-white: #FFFFFF;
+      --burgundy: #5F111C;
+      --burgundy-deep: #430A12;
+      --bronze: #8A7152;
+      --ink-dark: #211B18;
+      --ink-soft: #5C524B;
+      --border-outer: rgba(95, 17, 28, 0.22);
+      --border-inner: rgba(138, 113, 82, 0.28);
+      --damask-bg: url("16159.jpg");
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      background-color: var(--ivory-bg);
+      color: var(--ink-dark);
+      line-height: 1.85;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.cover-locked {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    .page-fixed-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--ivory-bg);
+    }
+
+    .page-fixed-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--damask-bg);
+      background-size: cover;
+      background-position: center;
+      opacity: 0.42;
+      filter: brightness(1.03);
+    }
+
+    .page-fixed-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(244, 239, 231, 0.62) 0%, rgba(236, 229, 218, 0.52) 50%, rgba(242, 237, 228, 0.72) 100%);
+    }
+
+    /* نظام الكتابة المباشرة أمام الزائر */
+    .ink-write {
+      display: inline-block;
+      max-width: 100%;
+      opacity: 0;
+      transform: translateY(4px);
+      will-change: opacity, transform;
+    }
+
+    @supports ((-webkit-mask-image: linear-gradient(#000, transparent)) or (mask-image: linear-gradient(#000, transparent))) {
+      .ink-write {
+        opacity: 1;
+        transform: none;
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 56%, transparent 100%);
+        mask-image: linear-gradient(to left, #000 0%, #000 38%, transparent 56%, transparent 100%);
+        -webkit-mask-size: 280% 100%;
+        mask-size: 280% 100%;
+        -webkit-mask-position: 0% 0%;
+        mask-position: 0% 0%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        will-change: -webkit-mask-position, mask-position;
+      }
+
+      .ink-write.ltr {
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 38%, transparent 56%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 38%, transparent 56%, transparent 100%);
+        -webkit-mask-position: 100% 0%;
+        mask-position: 100% 0%;
+      }
+
+      .writing .ink-write {
+        animation: inkFlowRTL var(--write-dur, 1.15s) cubic-bezier(0.22, 0.06, 0.18, 1) var(--write-delay, 0s) forwards;
+      }
+
+      .writing .ink-write.ltr {
+        animation: inkFlowLTR var(--write-dur, 1.2s) cubic-bezier(0.22, 0.06, 0.18, 1) var(--write-delay, 0s) forwards;
+      }
+    }
+
+    @keyframes inkFlowRTL {
+      0% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; }
+      100% { -webkit-mask-position: 100% 0%; mask-position: 100% 0%; }
+    }
+
+    @keyframes inkFlowLTR {
+      0% { -webkit-mask-position: 100% 0%; mask-position: 100% 0%; }
+      100% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; }
+    }
+	.fade-pop {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .writing .fade-pop {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: var(--pop-delay, 0s);
+    }
+
+    /* 1. واجهة فتح الدعوة */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.4rem;
+      background-color: #E8E1D6;
+      transition: opacity 0.42s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0.42s ease;
+    }
+
+    .cover-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--damask-bg);
+      background-size: cover;
+      background-position: center;
+      opacity: 0.58;
+      filter: blur(2px) brightness(0.98);
+      z-index: 0;
+    }
+
+    .cover-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 252, 247, 0.35) 0%, rgba(70, 52, 42, 0.24) 100%);
+      z-index: 1;
+    }
+
+    .cover-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-square-card {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 375px);
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FAF7F1 55%, #F2ECE2 100%);
+      border-radius: 14px;
+      padding: clamp(1.5rem, 5vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(0.45rem, 1.8vw, 0.78rem);
+      box-shadow:
+        0 26px 65px rgba(42, 22, 18, 0.24),
+        0 6px 20px rgba(42, 22, 18, 0.14),
+        inset 0 0 42px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(138, 113, 82, 0.28);
+      transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .cover-screen.opened .cover-square-card {
+      transform: scale(1.06) translateY(-16px);
+    }
+
+    .cover-square-card::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid var(--border-outer);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .cover-square-card::after {
+      content: "";
+      position: absolute;
+      inset: 17px;
+      border: 1px solid var(--border-inner);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .cover-cap {
+      width: clamp(54px, 15vw, 68px);
+      height: auto;
+      display: block;
+      margin-bottom: 0.1rem;
+      filter: drop-shadow(0 3px 6px rgba(67, 10, 18, 0.22));
+    }
+
+    .cover-name {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1.85rem, 6.4vw, 2.35rem);
+      color: var(--burgundy);
+      line-height: 1.3;
+    }
+
+    .cover-subtitle {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1.12rem, 3.8vw, 1.32rem);
+      color: var(--ink-dark);
+      letter-spacing: 0.06em;
+    }
+
+    .cover-note {
+      font-family: 'Amiri', serif;
+      font-size: clamp(0.95rem, 3.2vw, 1.08rem);
+      color: var(--ink-soft);
+      line-height: 1.75;
+      max-width: 265px;
+    }
+
+    .open-btn {
+      margin-top: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 2rem;
+      border-radius: 999px;
+      border: 1px solid var(--burgundy);
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      color: var(--pure-white);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(95, 17, 28, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(95, 17, 28, 0.34); }
+    .open-btn:active { transform: scale(0.97); }
+	/* 2. الواجهة الرئيسية */
+    .invitation-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(1rem, 3.5vw, 2rem) clamp(0.85rem, 3.5vw, 1.35rem) 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.8rem, 4.5vw, 2.5rem);
+    }
+
+    .hero-theme-card {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #EFEAE0;
+      background-image:
+        radial-gradient(ellipse at center, rgba(252, 249, 244, 0.62) 0%, rgba(246, 241, 232, 0.24) 66%, rgba(235, 227, 214, 0.08) 100%),
+        var(--damask-bg);
+      background-size: 100% 100%, cover;
+      background-position: center;
+      padding: clamp(2.4rem, 7.5vw, 3.8rem) clamp(1.4rem, 6vw, 3rem) clamp(2.4rem, 7vw, 3.6rem);
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(45, 30, 22, 0.18),
+        0 4px 16px rgba(45, 30, 22, 0.1);
+      border: 1px solid rgba(138, 113, 82, 0.26);
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.45rem, 1.6vw, 0.85rem);
+    }
+
+    .hero-cap {
+      width: clamp(92px, 24vw, 128px);
+      height: auto;
+      display: block;
+      margin-bottom: 0.15rem;
+      filter: drop-shadow(0 4px 10px rgba(67, 10, 18, 0.22));
+    }
+
+    .hero-en-name {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(2.15rem, 7vw, 2.9rem);
+      color: var(--burgundy);
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      padding: 0 0.25em;
+      text-shadow: 0 1px 6px rgba(95, 17, 28, 0.1);
+    }
+
+    .hero-verse-text {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1.18rem, 4.1vw, 1.55rem);
+      color: #2A201B;
+      line-height: 1.8;
+      margin: 0.1rem auto 0.2rem;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-verse-text .ayah-orn {
+      color: var(--bronze);
+      font-weight: 400;
+      margin: 0 0.2rem;
+    }
+
+    .hero-elegant-line {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.06rem, 3.6vw, 1.32rem);
+      color: var(--ink-dark);
+      line-height: 1.95;
+      max-width: 440px;
+      padding: 0 0.35rem;
+    }
+
+    .hero-date-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      margin: 0.25rem auto 0.5rem;
+      padding: 0.45rem 1.35rem;
+      border-top: 1px solid rgba(95, 17, 28, 0.28);
+      border-bottom: 1px solid rgba(95, 17, 28, 0.28);
+    }
+
+    .hero-date-main {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1.22rem, 4.2vw, 1.52rem);
+      color: var(--burgundy);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-date-sub {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(0.84rem, 2.7vw, 0.96rem);
+      color: var(--ink-soft);
+    }
+
+    /* الإطار البيضاوي الأثري المكبّر وصورة الخريج */
+    .portrait-frame-stage {
+      position: relative;
+      width: clamp(238px, 65vw, 310px);
+      aspect-ratio: 181 / 248;
+      margin: 0.4rem auto 0.35rem;
+      filter: drop-shadow(0 14px 28px rgba(48, 30, 20, 0.24));
+    }
+
+    .portrait-oval-clip {
+      position: absolute;
+      left: 14.5%;
+      top: 13.8%;
+      width: 71%;
+      height: 72.4%;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #EFECE6;
+      z-index: 1;
+      box-shadow: inset 0 0 18px rgba(32, 18, 10, 0.28);
+    }
+
+    .portrait-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .portrait-ornate-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 950;
+      display: block;
+    }
+	/* 3. الطوابق الورقية البيضاء (العدّاد، التقويم، الموقع) */
+    .white-paper-card {
+      position: relative;
+      background: radial-gradient(circle at 25% 20%, #FFFFFF 0%, #FAF7F1 55%, #F2ECE1 100%);
+      border-radius: 16px;
+      padding: clamp(2.1rem, 6vw, 3.2rem) clamp(1.3rem, 5vw, 2.8rem);
+      text-align: center;
+      box-shadow:
+        0 20px 50px rgba(42, 26, 20, 0.14),
+        0 4px 14px rgba(42, 26, 20, 0.08),
+        inset 0 0 46px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(138, 113, 82, 0.22);
+      overflow: hidden;
+    }
+
+    .white-paper-card::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(95, 17, 28, 0.15);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .white-paper-card::after {
+      content: "";
+      position: absolute;
+      inset: 17px;
+      border: 1px solid rgba(138, 113, 82, 0.14);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    .card-kicker {
+      font-family: 'Amiri', serif;
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      color: var(--bronze);
+      margin-bottom: 0.25rem;
+    }
+
+    .card-heading {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-weight: 400;
+      font-size: clamp(1.7rem, 5.2vw, 2.3rem);
+      color: var(--burgundy);
+      line-height: 1.4;
+      margin-bottom: 1.15rem;
+    }
+
+    /* العدّاد بدون حدود */
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      max-width: 520px;
+      margin: 0.4rem auto 0;
+      background: transparent;
+      border: none;
+    }
+
+    .count-unit {
+      background: transparent;
+      border: none;
+      padding: 0.25rem 0.15rem;
+      text-align: center;
+    }
+
+    .count-num {
+      display: block;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(2.35rem, 7.6vw, 3.4rem);
+      color: var(--burgundy);
+      line-height: 1.08;
+    }
+
+    .count-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-top: 0.25rem;
+    }
+
+    /* 4. رسالة الدعوة بخلفية الصورة الورقية المنقوشة الفارغة */
+    .letter-damask-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #EFEAE0;
+      background-image:
+        radial-gradient(ellipse at center, rgba(253, 250, 245, 0.72) 0%, rgba(248, 243, 235, 0.36) 68%, rgba(238, 231, 219, 0.12) 100%),
+        var(--damask-bg);
+      background-size: 100% 100%, cover;
+      background-position: center;
+      padding: clamp(2.8rem, 8.5vw, 4.4rem) clamp(1.7rem, 7vw, 3.6rem);
+      text-align: center;
+      box-shadow:
+        0 22px 54px rgba(42, 26, 20, 0.16),
+        0 4px 16px rgba(42, 26, 20, 0.08);
+      border: 1px solid rgba(138, 113, 82, 0.26);
+    }
+
+    .formal-letter {
+      font-family: 'Amiri', serif;
+      font-weight: 400;
+      font-size: clamp(1.08rem, 3.2vw, 1.32rem);
+      color: var(--ink-dark);
+      line-height: 2.25;
+      max-width: 520px;
+      margin: 0 auto 1.45rem;
+    }
+
+    .letter-line { display: block; margin-bottom: 0.25rem; }
+
+    .letter-line.salutation {
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 0.55rem;
+    }
+
+    .letter-line.closing {
+      margin-top: 0.65rem;
+      font-style: italic;
+      color: #463933;
+    }
+
+    .letter-signature { margin-top: 0.9rem; }
+
+    .signature-ar {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: clamp(1.8rem, 5.4vw, 2.35rem);
+      color: var(--burgundy);
+      line-height: 1.35;
+    }
+
+    .signature-en {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+      color: var(--bronze);
+      margin-top: -0.15rem;
+    }
+
+    /* عزل خلفية الورق للتوقيع تلقائياً وإبقاء التوقيع فقط */
+    .signature-hand-wrap {
+      margin: 0.35rem auto 0;
+      width: clamp(160px, 44vw, 235px);
+    
+	}
+	.signature-hand-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+      filter: brightness(1.42) contrast(3.2) saturate(1.15);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* 5. التقويم الشهري */
+    .cal-month-sub {
+      font-family: 'Amiri', serif;
+      font-size: 1.06rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+    }
+
+    .calendar-sheet {
+      max-width: 470px;
+      margin: 0 auto 1.5rem;
+      padding: 0.35rem 0.15rem;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.2rem;
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(95, 17, 28, 0.18);
+      font-size: clamp(0.75rem, 2.3vw, 0.88rem);
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      row-gap: 0.45rem;
+      column-gap: 0.15rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .cal-day {
+      position: relative;
+      width: 100%;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.05rem, 3.1vw, 1.2rem);
+      color: #423A35;
+      user-select: none;
+    }
+
+    .cal-day.empty { visibility: hidden; }
+
+    .cal-day.grad-day {
+      height: 58px;
+      flex-direction: column;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(95, 17, 28, 0.11) 0%, rgba(95, 17, 28, 0.03) 68%, transparent 72%);
+      border-radius: 50%;
+    }
+
+    .cal-cap-icon {
+      width: clamp(28px, 7.2vw, 34px);
+      height: auto;
+      display: block;
+      margin-bottom: -3px;
+      filter: drop-shadow(0 2px 3px rgba(67, 10, 18, 0.22));
+      animation: capFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes capFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-2.5px) rotate(3deg); }
+    }
+
+    .cal-day.grad-day .day-num {
+      font-weight: 700;
+      font-size: clamp(1.18rem, 3.4vw, 1.32rem);
+      color: var(--burgundy);
+      line-height: 1.05;
+    }
+
+    .cal-date-note {
+      font-family: 'Amiri', serif;
+      font-size: 1.06rem;
+      color: var(--burgundy);
+      margin-bottom: 1.2rem;
+    }
+
+    /* 6. الموقع والتفاصيل */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin: 0.8rem 0 1.45rem;
+    }
+
+    .detail-box {
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(95, 17, 28, 0.14);
+    }
+
+    .detail-kicker { font-size: 0.83rem; color: var(--bronze); margin-bottom: 0.2rem; }
+    .detail-val { font-family: 'Amiri', serif; font-weight: 700; font-size: 1.22rem; color: var(--burgundy); }
+    .detail-note { font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.12rem; }
+
+    .map-box {
+      width: 100%;
+      height: 255px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(95, 17, 28, 0.18);
+      margin-bottom: 1.4rem;
+      background: #EAE4DA;
+    }
+
+    .map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.45rem;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--burgundy);
+      transition: background-color 0.22s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+	
+	.btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%); color: var(--pure-white); box-shadow: 0 8px 20px rgba(95, 17, 28, 0.22); }
+    .btn-outline { background-color: rgba(255, 255, 255, 0.86); color: var(--burgundy); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--burgundy-deep);
+      color: var(--pure-white);
+      padding: 0.62rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    footer {
+      text-align: center;
+      padding: 0.2rem 1rem 1.2rem;
+      font-family: 'Amiri', serif;
+      color: var(--ink-soft);
+      font-size: 1.06rem;
+    }
+
+    footer span { color: var(--burgundy); font-weight: 700; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .ink-write { opacity: 1 !important; transform: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
+      .fade-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .cal-cap-icon { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="cover-locked">
+
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="page-fixed-bg" aria-hidden="true"></div>
+
+  <!-- 1. واجهة فتح الدعوة -->
+  <section class="cover-screen" id="coverScreen" aria-label="واجهة فتح الدعوة">
+    <div class="cover-square-card" id="coverCard">
+      <svg class="cover-cap" viewBox="0 0 160 108" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="capTop1" x1="12" y1="16" x2="148" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7A1826"/>
+            <stop offset="55%" stop-color="#580E18"/>
+            <stop offset="100%" stop-color="#3A070E"/>
+          </linearGradient>
+          <linearGradient id="capBase1" x1="40" y1="45" x2="120" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#691320"/>
+            <stop offset="100%" stop-color="#38060D"/>
+          </linearGradient>
+        </defs>
+        <path d="M80 8 L152 38 L80 68 L8 38 Z" fill="url(#capTop1)" stroke="#33060C" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M22 38 L80 14 L138 38" stroke="#9B3242" stroke-width="1.2" opacity="0.5"/>
+        <path d="M40 52 V74 C40 83 58 91 80 91 C102 91 120 83 120 74 V52 L80 69 Z" fill="url(#capBase1)" stroke="#33060C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M80 38 Q120 42 135 50 V78" stroke="#7A1826" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <circle cx="80" cy="38" r="3.5" fill="#9D2D3D"/>
+        <circle cx="135" cy="80" r="4.5" fill="#63111C"/>
+        <path d="M131 84 L128 102 H142 L139 84 Z" fill="#520C16" stroke="#33060C" stroke-width="1.4"/>
+      </svg>
+
+      <h2 class="cover-name">
+        <span class="ink-write" style="--write-delay: 0.2s; --write-dur: 0.95s;">المهندس مصطفى</span>
+      </h2>
+
+      <p class="cover-subtitle">
+        <span class="ink-write" style="--write-delay: 0.75s; --write-dur: 0.85s;">دعوة تخرّج</span>
+      </p>
+
+      <p class="cover-note">
+        <span class="ink-write" style="--write-delay: 1.2s; --write-dur: 1.15s;">تشرّفني مشاركتكم فرحةَ التخرّجِ وبدايةَ فصلٍ جديدٍ من الإنجاز</span>
+      </p>
+	  <button type="button" class="open-btn fade-pop" style="--pop-delay: 1.75s;" id="openInvitationBtn">
+        <span>فتح الدعوة</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي للدعوة -->
+  <main class="invitation-shell" id="mainInvitation">
+
+    <!-- 2. الواجهة الرئيسية -->
+    <header class="hero-theme-card" id="heroCard">
+      <div class="hero-inner">
+        <svg class="hero-cap" viewBox="0 0 160 108" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="capTop2" x1="12" y1="16" x2="148" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7A1826"/>
+              <stop offset="55%" stop-color="#580E18"/>
+              <stop offset="100%" stop-color="#3A070E"/>
+            </linearGradient>
+            <linearGradient id="capBase2" x1="40" y1="45" x2="120" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#691320"/>
+              <stop offset="100%" stop-color="#38060D"/>
+            </linearGradient>
+          </defs>
+          <path d="M80 8 L152 38 L80 68 L8 38 Z" fill="url(#capTop2)" stroke="#33060C" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22 38 L80 14 L138 38" stroke="#9B3242" stroke-width="1.2" opacity="0.5"/>
+          <path d="M40 52 V74 C40 83 58 91 80 91 C102 91 120 83 120 74 V52 L80 69 Z" fill="url(#capBase2)" stroke="#33060C" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M80 38 Q120 42 135 50 V78" stroke="#7A1826" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <circle cx="80" cy="38" r="3.5" fill="#9D2D3D"/>
+          <circle cx="135" cy="80" r="4.5" fill="#63111C"/>
+          <path d="M131 84 L128 102 H142 L139 84 Z" fill="#520C16" stroke="#33060C" stroke-width="1.4"/>
+        </svg>
+
+        <h1 class="hero-en-name">
+          <span class="ink-write ltr" style="--write-delay: 0.1s; --write-dur: 1.2s;">Eng. Mustafa</span>
+        </h1>
+
+        <p class="hero-verse-text">
+          <span class="ink-write" style="--write-delay: 0.8s; --write-dur: 1.3s;">
+            <span class="ayah-orn">﴿</span> وَآخِرُ دَعْوَاهُمْ أَنِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="ayah-orn">﴾</span>
+          </span>
+        </p>
+
+        <p class="hero-elegant-line">
+          <span class="ink-write" style="--write-delay: 1.5s; --write-dur: 1.15s;">بكلِّ فخرٍ وامتنان، يسعدُني أن أُشارككم فرحةَ تخرّجي</span>
+        </p>
+
+        <div class="hero-date-badge fade-pop" style="--pop-delay: 2.05s;">
+          <span class="hero-date-main">
+            <span class="ink-write" style="--write-delay: 2.1s; --write-dur: 0.95s;">السبت • 2 / 1 / 2027</span>
+          </span>
+          <span class="hero-date-sub">
+            <span class="ink-write" style="--write-delay: 2.5s; --write-dur: 0.9s;">حفلة السكراب • مجمع نخيل بغداد</span>
+          </span>
+        </div>
+
+        <!-- صورة الخريج داخل الإطار البيضاوي الذهبي المكبّر -->
+        <div class="portrait-frame-stage">
+          <div class="portrait-oval-clip">
+            <img src="16161.jpg" alt="المهندس مصطفى" class="portrait-photo" />
+          </div>
+          <svg class="portrait-ornate-svg" viewBox="0 0 220 300" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldFrame" x1="20" y1="20" x2="200" y2="280" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D7B77B"/>
+                <stop offset="28%" stop-color="#8A6938"/>
+                <stop offset="50%" stop-color="#E5CA94"/>
+                <stop offset="76%" stop-color="#6E5128"/>
+                <stop offset="100%" stop-color="#C8A66A"/>
+              </linearGradient>
+              <linearGradient id="goldInner" x1="190" y1="30" x2="30" y2="270" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#533B1B"/>
+				<stop offset="50%" stop-color="#D9BC84"/>
+                <stop offset="100%" stop-color="#4A3417"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="110" cy="150" rx="91" ry="123" stroke="url(#goldFrame)" stroke-width="11"/>
+            <ellipse cx="110" cy="150" rx="83" ry="115" stroke="url(#goldInner)" stroke-width="3.5"/>
+            <ellipse cx="110" cy="150" rx="97" ry="129" stroke="#7A5B2F" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <ellipse cx="110" cy="150" rx="79" ry="111" stroke="#F0DDB3" stroke-width="1.2" opacity="0.85"/>
+            <!-- زخارف التاج الأعلى والأسفل -->
+            <path d="M110 8 C118 18 128 21 136 27 C124 27 118 33 110 38 C102 33 96 27 84 27 C92 21 102 18 110 8 Z" fill="url(#goldFrame)" stroke="#4A3417" stroke-width="1.4"/>
+            <circle cx="110" cy="24" r="3.4" fill="#F2E2BD"/>
+            <path d="M110 292 C118 282 128 279 136 273 C124 273 118 267 110 262 C102 267 96 273 84 273 C92 279 102 282 110 292 Z" fill="url(#goldFrame)" stroke="#4A3417" stroke-width="1.4"/>
+            <circle cx="110" cy="276" r="3.4" fill="#F2E2BD"/>
+            <!-- زخارف جانبية -->
+            <circle cx="18" cy="150" r="5" fill="url(#goldFrame)" stroke="#4A3417" stroke-width="1.2"/>
+            <circle cx="202" cy="150" r="5" fill="url(#goldFrame)" stroke="#4A3417" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. العدّاد التنازلي -->
+    <section class="white-paper-card reveal" id="countdown-section" aria-label="العد التنازلي لحفل التخرج">
+      <p class="card-kicker">العدّ التنازلي</p>
+      <h2 class="card-heading">الوقت المتبقّي ليوم التخرّج</h2>
+
+      <div class="countdown-row">
+        <div class="count-unit">
+          <span class="count-num" id="days">--</span>
+          <span class="count-label">يوم</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="hours">--</span>
+          <span class="count-label">ساعة</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="minutes">--</span>
+          <span class="count-label">دقيقة</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="seconds">--</span>
+          <span class="count-label">ثانية</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. رسالة الدعوة والتوقيع -->
+    <article class="letter-damask-card reveal" id="letterCard" aria-label="رسالة دعوة التخرج">
+      <p class="card-kicker">
+        <span class="ink-write" style="--write-delay: 0.05s; --write-dur: 0.8s;">بكلّ محبّةٍ وتقدير</span>
+      </p>
+      <h2 class="card-heading">
+        <span class="ink-write" style="--write-delay: 0.35s; --write-dur: 0.9s;">دعوةُ تخرّج</span>
+      </h2>
+
+      <div class="formal-letter">
+        <span class="letter-line salutation">
+          <span class="ink-write" style="--write-delay: 0.75s; --write-dur: 1.05s;">إلى الأهلِ والأصدقاءِ والمحبّين،</span>
+        </span>
+        <span class="letter-line">
+          <span class="ink-write" style="--write-delay: 1.25s; --write-dur: 1.15s;">بعد أعوامٍ من السَّعيِ والاجتهادِ والمثابرة،</span>
+        </span>
+        <span class="letter-line">
+          <span class="ink-write" style="--write-delay: 1.75s; --write-dur: 1.2s;">وبفضلٍ من اللهِ وتوفيقِه، آنَ لحُلمِ التخرّجِ أن يُزهرَ واقعاً يملؤُ القلبَ فخراً وامتناناً.</span>
+        </span>
+        <span class="letter-line">
+          <span class="ink-write" style="--write-delay: 2.3s; --write-dur: 1.2s;">يسعدُني ويُشرّفُني أن أدعوَكم لمشاركتي فرحةَ تخرّجي في حفلةِ السكراب،</span>
+        </span>
+        <span class="letter-line closing">
+          <span class="ink-write" style="--write-delay: 2.85s; --write-dur: 1.2s;">فبِحضورِكم تَكتملُ بهجةُ الإنجاز، وبوجودِكم تُخلَّدُ أجملُ الذكريات.</span>
+        </span>
+      </div>
+	  <div class="letter-signature">
+        <div class="signature-ar">
+          <span class="ink-write" style="--write-delay: 3.45s; --write-dur: 0.95s;">المهندس مصطفى</span>
+        </div>
+        <div class="signature-en">
+          <span class="ink-write ltr" style="--write-delay: 3.85s; --write-dur: 0.95s;">Eng. Mustafa</span>
+        </div>
+        <div class="signature-hand-wrap">
+          <img src="16175.jpg" alt="توقيع المهندس مصطفى" class="signature-hand-img" />
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. التقويم الشهري — كانون الثاني 2027 -->
+    <section class="white-paper-card reveal" id="calendar-section" aria-label="تقويم يوم التخرج">
+      <p class="card-kicker">احفظوا التاريخ</p>
+      <h2 class="card-heading">كانون الثاني 2027</h2>
+      <p class="cal-month-sub">يوم السبت • 2 / 1 / 2027</p>
+
+      <div class="calendar-sheet" role="grid" aria-label="تقويم شهر كانون الثاني 2027">
+        <div class="cal-weekdays" role="row">
+          <span role="columnheader">السبت</span>
+          <span role="columnheader">الأحد</span>
+          <span role="columnheader">الإثنين</span>
+          <span role="columnheader">الثلاثاء</span>
+          <span role="columnheader">الأربعاء</span>
+          <span role="columnheader">الخميس</span>
+          <span role="columnheader">الجمعة</span>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day"><span class="day-num">1</span></div>
+          <div class="cal-day grad-day" aria-label="يوم التخرّج 2 كانون الثاني 2027" title="حفل التخرّج — 2 كانون الثاني 2027">
+            <svg class="cal-cap-icon" viewBox="0 0 64 46" fill="none" aria-hidden="true">
+              <path d="M32 4 L60 16 L32 28 L4 16 Z" fill="#63131E" stroke="#3D0910" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M16 21.5 V31.5 C16 35 23 38.5 32 38.5 C41 38.5 48 35 48 31.5 V21.5 L32 28.5 Z" fill="#4D0D16" stroke="#3D0910" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M54 18.5 V31" stroke="#8C2332" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="54" cy="32.5" r="2.2" fill="#63131E"/>
+              <path d="M52.3 34.5 L51.5 41.5 H56.5 L55.7 34.5 Z" fill="#63131E"/>
+            </svg>
+            <span class="day-num">2</span>
+          </div>
+          <div class="cal-day"><span class="day-num">3</span></div>
+          <div class="cal-day"><span class="day-num">4</span></div>
+          <div class="cal-day"><span class="day-num">5</span></div>
+          <div class="cal-day"><span class="day-num">6</span></div>
+          <div class="cal-day"><span class="day-num">7</span></div>
+          <div class="cal-day"><span class="day-num">8</span></div>
+          <div class="cal-day"><span class="day-num">9</span></div>
+          <div class="cal-day"><span class="day-num">10</span></div>
+          <div class="cal-day"><span class="day-num">11</span></div>
+          <div class="cal-day"><span class="day-num">12</span></div>
+          <div class="cal-day"><span class="day-num">13</span></div>
+          <div class="cal-day"><span class="day-num">14</span></div>
+          <div class="cal-day"><span class="day-num">15</span></div>
+          <div class="cal-day"><span class="day-num">16</span></div>
+          <div class="cal-day"><span class="day-num">17</span></div>
+          <div class="cal-day"><span class="day-num">18</span></div>
+          <div class="cal-day"><span class="day-num">19</span></div>
+		  <div class="cal-day"><span class="day-num">20</span></div>
+          <div class="cal-day"><span class="day-num">21</span></div>
+          <div class="cal-day"><span class="day-num">22</span></div>
+          <div class="cal-day"><span class="day-num">23</span></div>
+          <div class="cal-day"><span class="day-num">24</span></div>
+          <div class="cal-day"><span class="day-num">25</span></div>
+          <div class="cal-day"><span class="day-num">26</span></div>
+          <div class="cal-day"><span class="day-num">27</span></div>
+          <div class="cal-day"><span class="day-num">28</span></div>
+          <div class="cal-day"><span class="day-num">29</span></div>
+          <div class="cal-day"><span class="day-num">30</span></div>
+          <div class="cal-day"><span class="day-num">31</span></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+          <div class="cal-day empty" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="cal-date-note">السبت 2 كانون الثاني 2027 — حفل تخرّج المهندس مصطفى</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="calendarBtn">حفظ الموعد في التقويم</button>
+      </div>
+    </section>
+
+    <!-- 6. الموقع والتفاصيل -->
+    <section class="white-paper-card reveal" id="location-section" aria-label="موقع وتفاصيل الحفل">
+      <p class="card-kicker">تشريفكم يسعدني</p>
+      <h2 class="card-heading">الموقع والتفاصيل</h2>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-kicker">المناسبة والتاريخ</div>
+          <div class="detail-val">حفلة السكراب</div>
+          <div class="detail-note">السبت • 2 كانون الثاني 2027 (2 / 1)</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-kicker">المكان</div>
+          <div class="detail-val">مجمع نخيل بغداد</div>
+          <div class="detail-note">بغداد، العراق</div>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <iframe
+          title="موقع مجمع نخيل بغداد"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=%D9%85%D8%AC%D9%85%D8%B9+%D9%86%D8%AE%D9%8A%D9%84+%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF&output=embed">
+        </iframe>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AC%D9%85%D8%B9+%D9%86%D8%AE%D9%8A%D9%84+%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF" target="_blank" rel="noopener noreferrer">
+          فتح الموقع على الخريطة
+        </a>
+        <button type="button" class="btn btn-outline" id="copyBtn">نسخ العنوان</button>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <p>بانتظاركم بكلّ فرحٍ وامتنان • <span>المهندس مصطفى</span></p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function launchSoftConfetti() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const palette = ['#D8BD8A', '#C7A464', '#E9D7B2', '#6E1824', '#8E2B3A', '#F4EBD9', '#B6956A'];
+      const particles = [];
+	  function createPiece(initialSpread) {
+        const r = Math.random();
+        const type = r < 0.56 ? 'ribbon' : (r < 0.84 ? 'petal' : 'dot');
+        return {
+          type,
+          x: Math.random() * width,
+          y: initialSpread ? -(Math.random() * 160 + 12) : -(Math.random() * 36 + 10),
+          w: type === 'ribbon' ? 4.2 + Math.random() * 4.5 : (type === 'petal' ? 5 + Math.random() * 4 : 2.6 + Math.random() * 2.4),
+          h: type === 'ribbon' ? 10 + Math.random() * 10 : (type === 'petal' ? 3.2 + Math.random() * 2.6 : 2.6 + Math.random() * 2.4),
+          vy: 1.05 + Math.random() * 1.35,
+          vx: (Math.random() - 0.5) * 0.45,
+          swayAmp: 0.35 + Math.random() * 0.75,
+          swayFreq: 0.015 + Math.random() * 0.022,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.05,
+          tiltPhase: Math.random() * Math.PI * 2,
+          tiltSpeed: 0.035 + Math.random() * 0.045,
+          alpha: 0.62 + Math.random() * 0.3,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        };
+      }
+
+      const initialCount = width < 500 ? 48 : 68;
+      for (let i = 0; i < initialCount; i++) particles.push(createPiece(true));
+
+      const startTime = performance.now();
+      const spawnDuration = 3400;
+      const totalDuration = 9500;
+      let lastSpawn = startTime;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, width, height);
+
+        if (elapsed < spawnDuration && now - lastSpawn > 95) {
+          particles.push(createPiece(false));
+          if (width >= 500) particles.push(createPiece(false));
+          lastSpawn = now;
+        }
+
+        let active = 0;
+        const globalFade = elapsed > totalDuration - 1800 ? Math.max(0, (totalDuration - elapsed) / 1800) : 1;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.phase += p.swayFreq;
+          p.tiltPhase += p.tiltSpeed;
+          p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
+          p.y += p.vy;
+          p.rot += p.rotSpeed;
+          if (p.y > height + 30) continue;
+          active++;
+
+          const bottomFade = p.y > height * 0.76 ? Math.max(0, 1 - (p.y - height * 0.76) / (height * 0.24)) : 1;
+          const opacity = p.alpha * bottomFade * globalFade;
+          if (opacity <= 0.01) continue;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = opacity;
+          ctx.fillStyle = p.color;
+          ctx.scale(1, 0.28 + 0.72 * Math.abs(Math.cos(p.tiltPhase)));
+
+          if (p.type === 'ribbon') {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          } else if (p.type === 'petal') {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.w / 2, p.h / 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (elapsed < totalDuration && (active > 0 || elapsed < spawnDuration)) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, width, height);
+          window.removeEventListener('resize', resize);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    (function initCoverAndWriting() {
+      const coverScreen = document.getElementById('coverScreen');
+      const coverCard = document.getElementById('coverCard');
+      const openBtn = document.getElementById('openInvitationBtn');
+      const heroCard = document.getElementById('heroCard');
+      const letterCard = document.getElementById('letterCard');
+      const reveals = document.querySelectorAll('.reveal');
+
+      requestAnimationFrame(() => {
+        setTimeout(() => { if (coverCard) coverCard.classList.add('writing'); }, 80);
+      });
+	  if (openBtn) {
+        openBtn.addEventListener('click', () => {
+          if (coverScreen) coverScreen.classList.add('opened');
+          document.body.classList.remove('cover-locked');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          launchSoftConfetti();
+          setTimeout(() => { if (heroCard) heroCard.classList.add('writing'); }, 750);
+        });
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('visible'));
+        if (letterCard) letterCard.classList.add('writing');
+        return;
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target === letterCard) {
+              setTimeout(() => letterCard.classList.add('writing'), 180);
+            }
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+
+      reveals.forEach(el => io.observe(el));
+    })();
+
+    (function initCountdown() {
+      const target = new Date('2027-01-02T17:00:00+03:00').getTime();
+      const d = document.getElementById('days');
+      const h = document.getElementById('hours');
+      const m = document.getElementById('minutes');
+      const s = document.getElementById('seconds');
+
+      function tick() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          d.textContent = h.textContent = m.textContent = s.textContent = '00';
+          return;
+        }
+        d.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        s.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = 'مجمع نخيل بغداد — حفلة السكراب (تخرّج المهندس مصطفى — السبت 2 كانون الثاني 2027)';
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('تم نسخ العنوان بنجاح');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('تم نسخ العنوان بنجاح');
+      }
+    });
+
+    document.getElementById('calendarBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Graduation//Eng Mustafa//AR',
+        'BEGIN:VEVENT',
+        'DTSTART:20270102T140000Z',
+        'DTEND:20270102T190000Z',
+        'SUMMARY:حفل تخرّج المهندس مصطفى — حفلة السكراب',
+        'DESCRIPTION:يسعدني ويشرفني حضوركم ومشاركتي فرحة التخرّج في حفلة السكراب.',
+        'LOCATION:مجمع نخيل بغداد',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'graduation-eng-mustafa.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم حفظ ملف التقويم');
+    });
+  </script>
+</body>
+</html>
